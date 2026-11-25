@@ -5,6 +5,7 @@ from harness.agent import run_agent
 from harness.intake import ALERTS_FILE, ROOT, run_intake
 from harness.llm import MockLLM, OpenAICompatLLM
 from harness.trace import Tracer
+from harness.agent import deny_all, run_agent
 
 OUTPUT_FILE = ROOT / "output" / "verdicts.json"
 
@@ -38,7 +39,8 @@ def main():
     parser.add_argument("--model", default="qwen2.5:7b")
     parser.add_argument("--alerts", default=str(ALERTS_FILE))
     parser.add_argument("--output", default=str(OUTPUT_FILE))
-
+    parser.add_argument("--auto-deny", action="store_true",
+                        help="Deny all destructive actions without asking (for unattended runs).")
     args = parser.parse_args()                          # line 45: args is created HERE
     output_file = Path(args.output)                     # line 43: args doesn't exist yet
 
@@ -46,14 +48,15 @@ def main():
 
     tracer = Tracer(ROOT / "output" / "trace.jsonl")
     results = []
+    approver = deny_all if args.auto_deny else ask_human
     for alert in alerts:
         if args.llm == "mock":
             llm = mock_llm_for(alert)
         else:
             llm = OpenAICompatLLM(model=args.model)
         print(f"Investigating {alert.alert_id}...")
-        results.append(run_agent(alert, llm, approve=ask_human, tracer=tracer, timeout_s=900))
-
+        # results.append(run_agent(alert, llm, approve=ask_human, tracer=tracer, timeout_s=900))
+        results.append(run_agent(alert, llm, approve=approver, tracer=tracer, timeout_s=900))
     output = {
         "results": results,
         "intake_errors": errors,
