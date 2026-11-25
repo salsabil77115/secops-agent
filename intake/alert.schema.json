@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/alert-batch-1.0.json",
+  "title": "Alert intake batch",
+  "type": "object",
+  "required": ["schema_version", "batch_id", "generated_at", "alerts"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "batch_id": {"type": "string"},
+    "tenant": {"type": "string"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["alert_id", "source", "type", "received_at", "raw"],
+        "properties": {
+          "alert_id": {"type": "string", "pattern": "^ALR-[0-9]+$"},
+          "source": {"enum": ["siem", "idp", "edr", "email_gateway", "dlp", "firewall", "core_banking", "other"]},
+          "vendor": {"type": "string"},
+          "type": {"type": "string", "description": "dotted category, e.g. auth.bruteforce_success"},
+          "received_at": {"type": "string", "format": "date-time"},
+          "severity_hint": {"enum": ["info", "low", "medium", "high", "critical"]},
+          "correlation_key": {"type": "string"},
+          "raw": {
+            "description": "Source-specific payload, kept as the source sent it: a JSON object or a string (CEF, pipe-delimited, syslog).",
+            "type": ["object", "string"]
+          }
+        }
+      }
+    }
+  }
+}

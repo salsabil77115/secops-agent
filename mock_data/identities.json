@@ -1,0 +1,62 @@
+{
+  "corporate_vpn_egress_ips": ["203.0.113.10", "203.0.113.11"],
+  "users": {
+    "j.adel": {
+      "display_name": "Jana Adel", "department": "Treasury", "privileged": false, "mfa_enrolled": false, "status": "enabled",
+      "usual_countries": ["EG"],
+      "login_history": [
+        {"time": "2026-11-20T08:02:11Z", "ip": "41.65.12.40", "country": "EG", "result": "success", "app": "GlobalProtect"},
+        {"time": "2026-11-21T03:08:12Z", "ip": "185.220.101.47", "country": "DE", "result": "failure", "app": "GlobalProtect"},
+        {"time": "2026-11-21T03:09:01Z", "ip": "185.220.101.47", "country": "DE", "result": "failure", "app": "GlobalProtect"},
+        {"time": "2026-11-21T03:10:15Z", "ip": "185.220.101.47", "country": "DE", "result": "failure", "app": "GlobalProtect"},
+        {"time": "2026-11-21T03:11:20Z", "ip": "185.220.101.47", "country": "DE", "result": "failure", "app": "GlobalProtect"},
+        {"time": "2026-11-21T03:12:02Z", "ip": "185.220.101.47", "country": "DE", "result": "failure", "app": "GlobalProtect"},
+        {"time": "2026-11-21T03:12:41Z", "ip": "185.220.101.47", "country": "DE", "result": "success", "app": "GlobalProtect"}
+      ]
+    },
+    "m.hassan": {
+      "display_name": "Mostafa Hassan", "department": "IT Infrastructure", "privileged": true, "mfa_enrolled": true, "status": "enabled",
+      "usual_countries": ["EG"],
+      "login_history": [
+        {"time": "2026-11-21T07:01:55Z", "ip": "41.65.12.88", "country": "EG", "result": "success", "app": "Outlook", "mfa": "passed"},
+        {"time": "2026-11-21T07:39:40Z", "ip": "41.65.12.88", "country": "EG", "result": "success", "app": "GlobalProtect", "mfa": "passed"},
+        {"time": "2026-11-21T07:40:02Z", "ip": "203.0.113.10", "country": "DE", "result": "success", "app": "Outlook", "mfa": "passed"}
+      ]
+    },
+    "s.mostafa": {
+      "display_name": "Salma Mostafa", "department": "Retail Banking", "privileged": false, "mfa_enrolled": true, "status": "enabled",
+      "usual_countries": ["EG"],
+      "login_history": [
+        {"time": "2026-11-21T08:15:00Z", "ip": "41.65.12.51", "country": "EG", "result": "success", "app": "Outlook", "mfa": "passed"}
+      ]
+    },
+    "r.farouk": {
+      "display_name": "Rami Farouk", "department": "Finance", "privileged": false, "mfa_enrolled": true, "status": "enabled",
+      "usual_countries": ["EG"],
+      "login_history": [
+        {"time": "2026-11-21T08:47:10Z", "ip": "10.30.1.22", "country": "EG", "result": "success", "app": "Windows logon"}
+      ]
+    },
+    "svc_backup": {
+      "display_name": "Backup service account", "department": "IT Infrastructure", "privileged": true, "mfa_enrolled": false, "status": "locked",
+      "usual_countries": ["EG"],
+      "login_history": [
+        {"time": "2026-11-21T11:45:30Z", "ip": "10.20.3.13", "country": "EG", "result": "failure", "app": "Kerberos", "reason": "bad password"},
+        {"time": "2026-11-21T11:46:10Z", "ip": "10.20.3.13", "country": "EG", "result": "failure", "app": "Kerberos", "reason": "bad password"},
+        {"time": "2026-11-21T11:46:59Z", "ip": "10.20.3.13", "country": "EG", "result": "failure", "app": "Kerberos", "reason": "account locked"}
+      ]
+    },
+    "a.admin": {
+      "display_name": "Ahmed (Domain Admin)", "department": "IT Security", "privileged": true, "mfa_enrolled": true, "status": "enabled",
+      "usual_countries": ["EG"],
+      "login_history": []
+    },
+    "h.nabil": {
+      "display_name": "Hany Nabil", "department": "Branch Operations - Alexandria", "privileged": false, "mfa_enrolled": true, "status": "enabled",
+      "usual_countries": ["EG"], "hr_flags": ["resignation_submitted_2026-11-16", "last_working_day_2026-11-30"],
+      "login_history": [
+        {"time": "2026-11-21T19:20:05Z", "ip": "10.44.7.33", "country": "EG", "result": "success", "app": "CBS-PROD"}
+      ]
+    }
+  }
+}

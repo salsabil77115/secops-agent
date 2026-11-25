@@ -1,0 +1,8 @@
+{
+  "185.220.101.47": {"verdict": "malicious", "score": 92, "categories": ["tor_exit", "bruteforce"], "asn": "AS208294", "country": "DE", "first_seen": "2025-03-02", "notes": "Known Tor exit node; seen in credential-stuffing campaigns."},
+  "203.0.113.10": {"verdict": "benign", "score": 2, "categories": ["corporate_vpn"], "asn": "AS64500", "country": "DE", "first_seen": "2023-06-11", "notes": "Registered egress of demo-bank corporate VPN (Frankfurt PoP)."},
+  "41.65.12.88": {"verdict": "benign", "score": 5, "categories": ["isp_residential"], "asn": "AS8452", "country": "EG", "first_seen": "2021-01-01", "notes": ""},
+  "45.137.21.9": {"verdict": "malicious", "score": 88, "categories": ["c2", "malware_distribution"], "asn": "AS49870", "country": "NL", "first_seen": "2026-11-18", "notes": "Cobalt Strike team server reported by 3 feeds."},
+  "198.51.100.77": {"verdict": "benign", "score": 4, "categories": ["cloud_storage", "approved_vendor"], "asn": "AS64501", "country": "IE", "first_seen": "2022-09-01", "notes": "Approved offsite backup provider endpoint (contract BK-2022-14)."},
+  "10.20.3.13": {"verdict": "internal", "score": 0, "categories": ["rfc1918"], "notes": "DB-SRV-03"}
+}

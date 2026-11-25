@@ -1,0 +1,7 @@
+{
+  "FIN-WS-022": {"type": "workstation", "os": "Windows 11", "owner": "r.farouk", "department": "Finance", "criticality": "medium", "edr_status": "online", "isolated": false, "recent_detections": ["ALR-1003"]},
+  "DB-SRV-03": {"type": "server", "os": "Windows Server 2022", "owner": "IT Infrastructure", "role": "Core banking reporting DB replica", "criticality": "high", "edr_status": "online", "isolated": false, "scheduled_jobs": [{"name": "Nightly offsite backup", "schedule": "daily 01:55 UTC", "process": "backup-agent.exe", "destination": "198.51.100.77", "change_ticket": "CHG-2022-0914"}]},
+  "dc-02": {"type": "server", "os": "Windows Server 2022", "role": "Domain controller", "criticality": "critical", "edr_status": "online", "isolated": false},
+  "vpn-gw-01": {"type": "appliance", "role": "Remote access VPN gateway", "criticality": "high"},
+  "BR-ALX-07-PC3": {"type": "workstation", "os": "Windows 10", "owner": "h.nabil", "department": "Branch Operations - Alexandria", "criticality": "medium", "edr_status": "online", "isolated": false, "usb_storage_allowed": true}
+}
