@@ -1,7 +1,7 @@
 import httpx
 
 class OpenAICompatLLM:
-    def __init__(self, base_url: str = "http://localhost:11434/v1", model: str = "llama3.1", timeout: float = 60):
+    def __init__(self, base_url: str = "http://localhost:11434/v1", model: str = "llama3.1", timeout: float = 300):
         self.base_url = base_url        # 11434 = Ollama's default port
         self.model = model
         self.timeout = timeout

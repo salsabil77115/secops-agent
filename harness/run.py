@@ -52,8 +52,7 @@ def main():
         else:
             llm = OpenAICompatLLM(model=args.model)
         print(f"Investigating {alert.alert_id}...")
-        results.append(run_agent(alert, llm, approve=ask_human, tracer=tracer))
-
+        results.append(run_agent(alert, llm, approve=ask_human, tracer=tracer, timeout_s=900))
 
     output = {
         "results": results,

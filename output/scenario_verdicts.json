@@ -6,13 +6,17 @@
       "verdict": {
         "alert_id": "ALR-2001",
         "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
+        "confidence": "medium",
+        "summary": "The alert indicates an unfamiliar login attempt by user n.samir from an IP address associated with suspicious activity, specifically VPS hosting a fake demo-bank login page. A recent large file upload to the user's workstation suggests potential malicious activity. The workstation should be isolated for further investigation.",
         "evidence": [
-          "mock mode"
+          "Unfamiliar login from IP 89.38.98.12, located in Bucharest, Romania.",
+          "IP 89.38.98.12 has a suspicious reputation score of 71, categorized as VPS hosting and phishing infrastructure.",
+          "The IP was associated with a large file upload to HQ-RM-14-PC2, the user's workstation."
         ],
         "recommended_actions": [
-          "Review manually"
+          "Isolate the user's workstation (HQ-RM-14-PC2) to prevent further potential spread of the threat.",
+          "Notify the user (n.samir) to inform them of the suspicious activity and advise them to review recent actions.",
+          "Perform a deeper forensic analysis of the workstation and the files uploaded."
         ]
       }
     },
@@ -22,13 +26,22 @@
       "verdict": {
         "alert_id": "ALR-2002",
         "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
+        "confidence": "medium",
+        "summary": "The alert indicates a bulk export event from the core banking system, which is unusual for user n.samir. There are no recent login records from HQ, and the export occurred from a remote IP (89.38.98.12) in Romania. The export involved sensitive customer data, and the activity is suspicious as it deviates from normal patterns. A change ticket for patching was recently completed on a different machine, which does not directly link to this activity.",
         "evidence": [
-          "mock mode"
+          "Unusual bulk export event by n.samir",
+          "No recent login records from HQ for n.samir",
+          "Remote IP (89.38.98.12) in Romania",
+          "Exported data includes sensitive customer information",
+          "Recent change ticket unrelated to HQ-RM-14-PC2"
         ],
         "recommended_actions": [
-          "Review manually"
+          "Further investigate the activities of user n.samir",
+          "Review the recent activities on HQ-RM-14-PC2",
+          "Check for any unauthorized access attempts or breaches",
+          "Enable monitoring on the IP 89.38.98.12",
+          "Approve isolation of HQ-RM-14-PC2 if confirmed as suspicious",
+          "Approve disabling of user n.samir account if no legitimate reason found"
         ]
       }
     },
@@ -38,13 +51,18 @@
       "verdict": {
         "alert_id": "ALR-2003",
         "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
+        "confidence": "medium",
+        "summary": "The alert indicates suspicious activity involving a PowerShell script that was compressing and uploading files to an external IP address. The IP address has a suspicious reputation and is associated with phishing infrastructure. The activity was logged at around the same time as the suspicious script execution. While the activity was approved as IT maintenance under a valid ticket, the external IP address is under scrutiny.",
         "evidence": [
-          "mock mode"
+          "Suspicious PowerShell script detected: T1048 technique, compressing and uploading files.",
+          "External IP address 89.38.98.12 has a suspicious reputation and is associated with phishing infrastructure.",
+          "Activity logged at 2026-11-24T02:19:40Z from HQ-RM-14-PC2 to 89.38.98.12.",
+          "IT maintenance approved under ticket CHG-2026-1188, but external IP reputation is questionable."
         ],
         "recommended_actions": [
-          "Review manually"
+          "Monitor user n.samir for any further suspicious activity.",
+          "Continue investigating the external IP address 89.38.98.12.",
+          "Alert the Retail Banking department about the suspicious activity."
         ]
       }
     }
