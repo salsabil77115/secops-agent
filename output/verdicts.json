@@ -1,10 +1,10 @@
 {
   "results": [
     {
-      "alert_id": "ALR-1001",
+      "alert_id": "ALR-2001",
       "status": "ok",
       "verdict": {
-        "alert_id": "ALR-1001",
+        "alert_id": "ALR-2001",
         "verdict": "suspicious",
         "confidence": "low",
         "summary": "Mock run (no real model): needs human review.",
@@ -17,10 +17,10 @@
       }
     },
     {
-      "alert_id": "ALR-1002",
+      "alert_id": "ALR-2002",
       "status": "ok",
       "verdict": {
-        "alert_id": "ALR-1002",
+        "alert_id": "ALR-2002",
         "verdict": "suspicious",
         "confidence": "low",
         "summary": "Mock run (no real model): needs human review.",
@@ -33,90 +33,10 @@
       }
     },
     {
-      "alert_id": "ALR-1003",
+      "alert_id": "ALR-2003",
       "status": "ok",
       "verdict": {
-        "alert_id": "ALR-1003",
-        "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
-        "evidence": [
-          "mock mode"
-        ],
-        "recommended_actions": [
-          "Review manually"
-        ]
-      }
-    },
-    {
-      "alert_id": "ALR-1004",
-      "status": "ok",
-      "verdict": {
-        "alert_id": "ALR-1004",
-        "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
-        "evidence": [
-          "mock mode"
-        ],
-        "recommended_actions": [
-          "Review manually"
-        ]
-      }
-    },
-    {
-      "alert_id": "ALR-1005",
-      "status": "ok",
-      "verdict": {
-        "alert_id": "ALR-1005",
-        "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
-        "evidence": [
-          "mock mode"
-        ],
-        "recommended_actions": [
-          "Review manually"
-        ]
-      }
-    },
-    {
-      "alert_id": "ALR-1006",
-      "status": "ok",
-      "verdict": {
-        "alert_id": "ALR-1006",
-        "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
-        "evidence": [
-          "mock mode"
-        ],
-        "recommended_actions": [
-          "Review manually"
-        ]
-      }
-    },
-    {
-      "alert_id": "ALR-1007",
-      "status": "ok",
-      "verdict": {
-        "alert_id": "ALR-1007",
-        "verdict": "suspicious",
-        "confidence": "low",
-        "summary": "Mock run (no real model): needs human review.",
-        "evidence": [
-          "mock mode"
-        ],
-        "recommended_actions": [
-          "Review manually"
-        ]
-      }
-    },
-    {
-      "alert_id": "ALR-1009",
-      "status": "ok",
-      "verdict": {
-        "alert_id": "ALR-1009",
+        "alert_id": "ALR-2003",
         "verdict": "suspicious",
         "confidence": "low",
         "summary": "Mock run (no real model): needs human review.",
@@ -130,7 +50,5 @@
     }
   ],
   "intake_errors": [],
-  "duplicates": {
-    "ALR-1008": "ALR-1001"
-  }
+  "duplicates": {}
 }

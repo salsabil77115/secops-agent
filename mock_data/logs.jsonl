@@ -15,3 +15,5 @@
 {"time": "2026-11-21T19:31:58Z", "source": "CBS-PROD", "event": "export", "user": "h.nabil", "object": "CUSTOMER_MASTER", "rows": 48213, "terminal": "BR-ALX-07-PC3"}
 {"time": "2026-11-21T19:36:44Z", "source": "BR-ALX-07-PC3", "event": "usb_mass_storage_write", "user": "h.nabil", "device": "SanDisk Ultra 64GB", "file": "cust.csv", "bytes": 9876543}
 {"time": "2026-11-21T19:40:00Z", "source": "hr", "event": "note", "user": "h.nabil", "text": "No approved data request on file for CUSTOMER_MASTER export."}
+{"time": "2026-11-24T02:05:33Z", "source": "cbs-prod", "event": "data_export", "user": "n.samir", "terminal": "HQ-RM-14-PC2", "rows": 91877}
+{"time": "2026-11-24T02:19:40Z", "source": "proxy-01", "event": "upload", "user": "n.samir", "host": "HQ-RM-14-PC2", "dst_ip": "89.38.98.12", "bytes": 1288490188}

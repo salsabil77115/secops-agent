@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "alert_id": "ALR-2001",
+      "status": "ok",
+      "verdict": {
+        "alert_id": "ALR-2001",
+        "verdict": "suspicious",
+        "confidence": "low",
+        "summary": "Mock run (no real model): needs human review.",
+        "evidence": [
+          "mock mode"
+        ],
+        "recommended_actions": [
+          "Review manually"
+        ]
+      }
+    },
+    {
+      "alert_id": "ALR-2002",
+      "status": "ok",
+      "verdict": {
+        "alert_id": "ALR-2002",
+        "verdict": "suspicious",
+        "confidence": "low",
+        "summary": "Mock run (no real model): needs human review.",
+        "evidence": [
+          "mock mode"
+        ],
+        "recommended_actions": [
+          "Review manually"
+        ]
+      }
+    },
+    {
+      "alert_id": "ALR-2003",
+      "status": "ok",
+      "verdict": {
+        "alert_id": "ALR-2003",
+        "verdict": "suspicious",
+        "confidence": "low",
+        "summary": "Mock run (no real model): needs human review.",
+        "evidence": [
+          "mock mode"
+        ],
+        "recommended_actions": [
+          "Review manually"
+        ]
+      }
+    }
+  ],
+  "intake_errors": [],
+  "duplicates": {}
+}

@@ -110,7 +110,14 @@ def isolate_host(hostname: str, reason: str)  -> dict:
         raise ValueError(f"unknown hostname: {hostname}")     # call_tool turns this into {"error": ...}
     return {"status": "isolated", "hostname": hostname, "reason": reason}
 
+CHANGE_TICKETS = json.loads((MOCK / "change_tickets.json").read_text())
 
+@tool(description="Look up an IT change ticket by id (e.g. CHG-2026-1150) to verify claimed maintenance.")
+def lookup_change_ticket(ticket_id: str) -> dict:
+    if ticket_id not in CHANGE_TICKETS:
+        raise ValueError(f"change ticket not found: {ticket_id}")     # call_tool turns this into {"error": ...}
+    return CHANGE_TICKETS[ticket_id]
+    
 if __name__ == "__main__":
     print(call_tool("lookup_ip_reputation", {"ip": "185.220.101.47"}))
     print(call_tool("get_host_info", {"hostname": "nope"}))      # should be {"error": ...}

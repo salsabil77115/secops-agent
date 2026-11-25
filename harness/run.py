@@ -1,6 +1,6 @@
 import argparse
 import json
-
+from pathlib import Path
 from harness.agent import run_agent
 from harness.intake import ALERTS_FILE, ROOT, run_intake
 from harness.llm import MockLLM, OpenAICompatLLM
@@ -18,27 +18,31 @@ def mock_llm_for(alert) -> MockLLM:
     elif alert.user:
         script.append({"role": "assistant", "content": None, "tool_calls": [
             {"id": "c1", "type": "function", "function": {
-                "name": "identities", "arguments": json.dumps({"user": alert.user})}}]})   # blank 1
+                "name": "get_user_login_history", "arguments": json.dumps({"user": alert.user})}}]})   # blank 1
     script.append({"role": "assistant", "content": json.dumps({
         "alert_id": alert.alert_id, "verdict": "suspicious", "confidence": "low",
         "summary": "Mock run (no real model): needs human review.",
         "evidence": ["mock mode"], "recommended_actions": ["Review manually"]})})
     return MockLLM(script)
 
-
 def ask_human(name: str, args: dict) -> bool:
     """The approval gate for a real run: a person types y to allow a destructive tool."""
-    answer = input(f"\n  The agent wants to run {name} with {args}. Approve? [y/N] ")
+    answer = input(f"\n WARNING The agent wants to run {name} with {args}. Approve? [y/N] ")
     return answer.strip().lower() == "y"                                            # blank 2
 
 
 def main():
+
     parser = argparse.ArgumentParser(description="Run the SecOps agent on all alerts.")
     parser.add_argument("--llm", choices=["mock", "ollama"], default="mock")
     parser.add_argument("--model", default="qwen2.5:7b")
-    args = parser.parse_args()
+    parser.add_argument("--alerts", default=str(ALERTS_FILE))
+    parser.add_argument("--output", default=str(OUTPUT_FILE))
 
-    alerts, errors, duplicates = run_intake(ALERTS_FILE)
+    args = parser.parse_args()                          # line 45: args is created HERE
+    output_file = Path(args.output)                     # line 43: args doesn't exist yet
+
+    alerts, errors, duplicates = run_intake(Path(args.alerts))
 
     tracer = Tracer(ROOT / "output" / "trace.jsonl")
     results = []
@@ -56,9 +60,9 @@ def main():
         "intake_errors": errors,
         "duplicates": duplicates,
     }
-    OUTPUT_FILE.write_text(json.dumps(output, indent=2))
+    output_file.write_text(json.dumps(output, indent=2))
     print(f"\nDone: {len(results)} investigated, {len(errors)} intake errors, "
-          f"{len(duplicates)} duplicates -> {OUTPUT_FILE}")
+          f"{len(duplicates)} duplicates -> {output_file}")
 
 
 if __name__ == "__main__":

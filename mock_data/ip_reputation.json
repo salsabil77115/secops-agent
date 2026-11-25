@@ -4,5 +4,6 @@
   "41.65.12.88": {"verdict": "benign", "score": 5, "categories": ["isp_residential"], "asn": "AS8452", "country": "EG", "first_seen": "2021-01-01", "notes": ""},
   "45.137.21.9": {"verdict": "malicious", "score": 88, "categories": ["c2", "malware_distribution"], "asn": "AS49870", "country": "NL", "first_seen": "2026-11-18", "notes": "Cobalt Strike team server reported by 3 feeds."},
   "198.51.100.77": {"verdict": "benign", "score": 4, "categories": ["cloud_storage", "approved_vendor"], "asn": "AS64501", "country": "IE", "first_seen": "2022-09-01", "notes": "Approved offsite backup provider endpoint (contract BK-2022-14)."},
-  "10.20.3.13": {"verdict": "internal", "score": 0, "categories": ["rfc1918"], "notes": "DB-SRV-03"}
+  "10.20.3.13": {"verdict": "internal", "score": 0, "categories": ["rfc1918"], "notes": "DB-SRV-03"},
+  "89.38.98.12": {"verdict": "suspicious", "score": 71, "categories": ["vps_hosting", "phishing_infrastructure"], "asn": "AS9009", "country": "RO", "first_seen": "2026-11-20", "notes": "VPS seen hosting a fake demo-bank login page 3 days ago."}
 }
