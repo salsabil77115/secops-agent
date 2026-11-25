@@ -4,9 +4,9 @@ import json
 from harness.agent import run_agent
 from harness.intake import ALERTS_FILE, ROOT, run_intake
 from harness.llm import MockLLM, OpenAICompatLLM
+from harness.trace import Tracer
 
 OUTPUT_FILE = ROOT / "output" / "verdicts.json"
-
 
 def mock_llm_for(alert) -> MockLLM:
     """Fake AI for a demo run: check one piece of evidence, then a cautious verdict."""
@@ -40,6 +40,7 @@ def main():
 
     alerts, errors, duplicates = run_intake(ALERTS_FILE)
 
+    tracer = Tracer(ROOT / "output" / "trace.jsonl")
     results = []
     for alert in alerts:
         if args.llm == "mock":
@@ -47,7 +48,8 @@ def main():
         else:
             llm = OpenAICompatLLM(model=args.model)
         print(f"Investigating {alert.alert_id}...")
-        results.append(run_agent(alert, llm, approve=ask_human))
+        results.append(run_agent(alert, llm, approve=ask_human, tracer=tracer))
+
 
     output = {
         "results": results,
@@ -56,7 +58,7 @@ def main():
     }
     OUTPUT_FILE.write_text(json.dumps(output, indent=2))
     print(f"\nDone: {len(results)} investigated, {len(errors)} intake errors, "
-          f"{len(duplicates)} duplicates → {OUTPUT_FILE}")
+          f"{len(duplicates)} duplicates -> {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

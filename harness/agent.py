@@ -55,7 +55,11 @@ def run_agent(
     approve=deny_all,
     max_steps: int = 8,
     timeout_s: float = 120,
+    tracer=None,
 ) -> dict:
+    def trace(step, event, **data):
+        if tracer:
+            tracer.log(alert.alert_id, step, event, **data)
     alert_json = alert.model_dump_json()  # the alert as JSON text
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -68,7 +72,8 @@ def run_agent(
     start = time.monotonic()
 
     for step in range(max_steps):
-        if time.monotonic() - start > timeout_s:  
+        if time.monotonic() - start > timeout_s:
+            trace(step, "error", error="timeout")                                   # ← TRACE
             return {
                 "alert_id": alert.alert_id,
                 "status": "error",
@@ -77,20 +82,35 @@ def run_agent(
             }
 
         try:
-            reply = llm.chat(messages, tool_specs())
+            # around the llm.chat call:
+            t0 = time.monotonic()
+            reply = llm.chat(messages, tool_specs())          # (inside your existing try)       
         except Exception as e:
-            return {"alert_id": alert.alert_id, "status": "error", "error": f"llm error: {e}", "verdict": None}
+            trace(step, "error", error=f"llm error: {e}")                           # ← TRACE
+            return {
+                "alert_id": alert.alert_id,
+                "status": "error",
+                "error": f"llm error: {e}",
+                "verdict": None,
+            }
+        trace(step, "llm_reply",                                                    # ← TRACE
+        duration_ms=round((time.monotonic() - t0) * 1000),
+        tool_calls=[tc["function"]["name"] for tc in reply.get("tool_calls") or []],
+        content=reply.get("content"))
+        
         messages.append(reply)
 
         if not reply.get("tool_calls"):  # final answer → must be a valid Verdict
             try:
                 verdict = Verdict.model_validate_json(reply["content"])
+                trace(step, "verdict", verdict=verdict.model_dump())               # ← TRACE
                 return {
                     "alert_id": alert.alert_id,
                     "status": "ok",
                     "verdict": verdict.model_dump(),
                 }
             except ValidationError as e:
+                trace(step, "invalid_verdict", error=str(e))                       # ← TRACE
                 messages.append(
                     {
                         "role": "user",
@@ -103,18 +123,25 @@ def run_agent(
             try:
                 call_id, name, args = parse_tool_call(tool_call)
             except ValueError as e:
+                trace(step, "bad_tool_call", error=str(e))                         # ← TRACE
                 messages.append(tool_result_message(tool_call["id"], {"error": str(e)}))
                 continue
 
             if (
-                name in REGISTRY and REGISTRY[name]["destructive"] and not approve(name, args)
+                name in REGISTRY
+                and REGISTRY[name]["destructive"]
+                and not approve(name, args)
             ):  # blank 2
                 result = {"error": "denied: destructive action needs human approval"}
+                trace(step, "approval_denied", tool=name, args=args)               # ← TRACE
             else:
                 result = call_tool(name, args)
+                trace(step, "tool_call", tool=name, args=args, result=result)      # ← TRACE
+
+
 
             messages.append(tool_result_message(call_id, result))
-
+    trace(max_steps, "error", error="max steps reached")                           # ← TRACE
     return {
         "alert_id": alert.alert_id,
         "status": "error",
@@ -122,20 +149,44 @@ def run_agent(
         "verdict": None,
     }
 
+
 if __name__ == "__main__":
     from harness.intake import run_intake, ALERTS_FILE
     from harness.llm import MockLLM
 
     alerts, _, _ = run_intake(ALERTS_FILE)
-    alert = alerts[0]                              # ALR-1001
-    llm = MockLLM([
-        {"role": "assistant", "content": None, "tool_calls": [
-            {"id": "c1", "type": "function", "function": {
-                "name": "lookup_ip_reputation", "arguments": '{"ip": "185.220.101.47"}'}}]},
-        {"role": "assistant", "content": json.dumps({
-            "alert_id": "ALR-1001", "verdict": "malicious", "confidence": "high",
-            "summary": "Brute force success from a Tor exit node.",
-            "evidence": ["IP 185.220.101.47 is a known Tor exit node (score 92)"],
-            "recommended_actions": ["Reset password", "Enforce MFA"]})},
-    ])
+    alert = alerts[0]  # ALR-1001
+    llm = MockLLM(
+        [
+            {
+                "role": "assistant",
+                "content": None,
+                "tool_calls": [
+                    {
+                        "id": "c1",
+                        "type": "function",
+                        "function": {
+                            "name": "lookup_ip_reputation",
+                            "arguments": '{"ip": "185.220.101.47"}',
+                        },
+                    }
+                ],
+            },
+            {
+                "role": "assistant",
+                "content": json.dumps(
+                    {
+                        "alert_id": "ALR-1001",
+                        "verdict": "malicious",
+                        "confidence": "high",
+                        "summary": "Brute force success from a Tor exit node.",
+                        "evidence": [
+                            "IP 185.220.101.47 is a known Tor exit node (score 92)"
+                        ],
+                        "recommended_actions": ["Reset password", "Enforce MFA"],
+                    }
+                ),
+            },
+        ]
+    )
     print(run_agent(alert, llm))
