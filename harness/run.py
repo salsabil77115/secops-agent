@@ -1,0 +1,63 @@
+import argparse
+import json
+
+from harness.agent import run_agent
+from harness.intake import ALERTS_FILE, ROOT, run_intake
+from harness.llm import MockLLM, OpenAICompatLLM
+
+OUTPUT_FILE = ROOT / "output" / "verdicts.json"
+
+
+def mock_llm_for(alert) -> MockLLM:
+    """Fake AI for a demo run: check one piece of evidence, then a cautious verdict."""
+    script = []
+    if alert.ip:
+        script.append({"role": "assistant", "content": None, "tool_calls": [
+            {"id": "c1", "type": "function", "function": {
+                "name": "lookup_ip_reputation", "arguments": json.dumps({"ip": alert.ip})}}]})
+    elif alert.user:
+        script.append({"role": "assistant", "content": None, "tool_calls": [
+            {"id": "c1", "type": "function", "function": {
+                "name": "identities", "arguments": json.dumps({"user": alert.user})}}]})   # blank 1
+    script.append({"role": "assistant", "content": json.dumps({
+        "alert_id": alert.alert_id, "verdict": "suspicious", "confidence": "low",
+        "summary": "Mock run (no real model): needs human review.",
+        "evidence": ["mock mode"], "recommended_actions": ["Review manually"]})})
+    return MockLLM(script)
+
+
+def ask_human(name: str, args: dict) -> bool:
+    """The approval gate for a real run: a person types y to allow a destructive tool."""
+    answer = input(f"\n  The agent wants to run {name} with {args}. Approve? [y/N] ")
+    return answer.strip().lower() == "y"                                            # blank 2
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run the SecOps agent on all alerts.")
+    parser.add_argument("--llm", choices=["mock", "ollama"], default="mock")
+    parser.add_argument("--model", default="qwen2.5:7b")
+    args = parser.parse_args()
+
+    alerts, errors, duplicates = run_intake(ALERTS_FILE)
+
+    results = []
+    for alert in alerts:
+        if args.llm == "mock":
+            llm = mock_llm_for(alert)
+        else:
+            llm = OpenAICompatLLM(model=args.model)
+        print(f"Investigating {alert.alert_id}...")
+        results.append(run_agent(alert, llm, approve=ask_human))
+
+    output = {
+        "results": results,
+        "intake_errors": errors,
+        "duplicates": duplicates,
+    }
+    OUTPUT_FILE.write_text(json.dumps(output, indent=2))
+    print(f"\nDone: {len(results)} investigated, {len(errors)} intake errors, "
+          f"{len(duplicates)} duplicates → {OUTPUT_FILE}")
+
+
+if __name__ == "__main__":
+    main()
