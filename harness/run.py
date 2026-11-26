@@ -1,3 +1,10 @@
+"""Command-line entry point: run the agent on a whole alert batch.
+
+Examples (from the project root):
+  python -m harness.run --llm mock
+  python -m harness.run --llm ollama --auto-deny --output output/verdicts.json
+  python -m harness.run --alerts intake/scenario_alerts.json --llm ollama --output output/scenario_verdicts.json
+"""
 import argparse
 import json
 from pathlib import Path
@@ -19,7 +26,7 @@ def mock_llm_for(alert) -> MockLLM:
     elif alert.user:
         script.append({"role": "assistant", "content": None, "tool_calls": [
             {"id": "c1", "type": "function", "function": {
-                "name": "get_user_login_history", "arguments": json.dumps({"user": alert.user})}}]})   # blank 1
+                "name": "get_user_login_history", "arguments": json.dumps({"user": alert.user})}}]})
     script.append({"role": "assistant", "content": json.dumps({
         "alert_id": alert.alert_id, "verdict": "suspicious", "confidence": "low",
         "summary": "Mock run (no real model): needs human review.",
@@ -29,7 +36,7 @@ def mock_llm_for(alert) -> MockLLM:
 def ask_human(name: str, args: dict) -> bool:
     """The approval gate for a real run: a person types y to allow a destructive tool."""
     answer = input(f"\n WARNING The agent wants to run {name} with {args}. Approve? [y/N] ")
-    return answer.strip().lower() == "y"                                            # blank 2
+    return answer.strip().lower() == "y"            # anything else (including Enter) = deny
 
 
 def main():
@@ -41,21 +48,21 @@ def main():
     parser.add_argument("--output", default=str(OUTPUT_FILE))
     parser.add_argument("--auto-deny", action="store_true",
                         help="Deny all destructive actions without asking (for unattended runs).")
-    args = parser.parse_args()                          # line 45: args is created HERE
-    output_file = Path(args.output)                     # line 43: args doesn't exist yet
+    args = parser.parse_args()
+    output_file = Path(args.output)
 
     alerts, errors, duplicates = run_intake(Path(args.alerts))
 
-    tracer = Tracer(ROOT / "output" / "trace.jsonl")
+    tracer = Tracer(output_file.with_suffix(".trace.jsonl"))
     results = []
     approver = deny_all if args.auto_deny else ask_human
     for alert in alerts:
+        # A fresh LLM per alert: each investigation starts with an empty conversation.
         if args.llm == "mock":
             llm = mock_llm_for(alert)
         else:
             llm = OpenAICompatLLM(model=args.model)
         print(f"Investigating {alert.alert_id}...")
-        # results.append(run_agent(alert, llm, approve=ask_human, tracer=tracer, timeout_s=900))
         results.append(run_agent(alert, llm, approve=approver, tracer=tracer, timeout_s=900))
     output = {
         "results": results,
